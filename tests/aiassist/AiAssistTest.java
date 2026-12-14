@@ -27,7 +27,7 @@ import java.util.concurrent.atomic.AtomicReference;
  * local stand-in servers, prompt building and redaction, and the MCP server
  * and bridge. Nothing here reaches a real model.
  *
- * Run with extensions/ai/test-ai.sh.
+ * Run with ./test.sh.
  */
 public class AiAssistTest {
     static int passed, failed;

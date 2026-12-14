@@ -1,7 +1,10 @@
-# AI assistant extension (optional)
+# Open Suite AI
+
+An optional extension for [Open Suite](https://github.com/geevarghesekthomas84-sys/open-suite).
 
 Open Suite ships no AI features, and this extension does not change that: it
-is a separate jar that is never built, packaged or loaded unless you choose to.
+lives in its own repository and is a separate jar that Open Suite never builds,
+packages or loads unless you add it.
 Load it on a machine and network where sending traffic to a model is allowed.
 With LM Studio, nothing leaves the computer.
 
@@ -53,11 +56,22 @@ so treat any agent's answer with that in mind.
 
 ## Build and load
 
+The extension compiles against Open Suite's own jar. Check out both
+repositories side by side and build Open Suite first:
+
 ```sh
-./build.sh                       # Open Suite itself, if dist/opensuite.jar is missing
-extensions/ai/build-ai.sh        # makes dist/opensuite-ai.jar
-extensions/ai/test-ai.sh         # offline tests; nothing reaches a real model
+git clone https://github.com/geevarghesekthomas84-sys/open-suite.git
+git clone https://github.com/geevarghesekthomas84-sys/open-suite-ai.git
+(cd open-suite && ./build.sh)    # makes open-suite/dist/opensuite.jar
+cd open-suite-ai
+./build.sh                       # makes dist/opensuite-ai.jar
+./test.sh                        # offline tests; nothing reaches a real model
 ```
+
+For an Open Suite checkout elsewhere, set `OPENSUITE=/path/to/open-suite`, or
+point `OPENSUITE_JAR` at the jar. The JDK in Open Suite's `jdk/` is used when
+present; otherwise you need JDK 25 on the PATH. On Windows, run the scripts in
+Git Bash.
 
 In Open Suite, choose **Extensions > Installed > Add**, pick Java, and choose
 `dist/opensuite-ai.jar`. Tick Auto-reload to keep it loaded at every start.
@@ -117,8 +131,8 @@ the tool `ai agent`, and the Agents page logs every call.
 ## Files
 
 ```
-extensions/ai/
-  build-ai.sh, test-ai.sh   build and offline tests
+open-suite-ai/
+  build.sh, test.sh         build and offline tests
   src/aiassist/
     AiExtension.java        entry point: tab, menu items, start and stop
     AiPanel.java            the Assistant, Agents and Settings pages
@@ -131,3 +145,7 @@ extensions/ai/
     Json.java, Sse.java     JSON and server-sent events, no dependencies
   tests/aiassist/AiAssistTest.java
 ```
+
+## License
+
+AGPL-3.0, the same as Open Suite. See [LICENSE](LICENSE).
