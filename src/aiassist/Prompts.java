@@ -1,8 +1,8 @@
 package aiassist;
 
-import opensuite.core.HttpMessage;
-import opensuite.core.HttpService;
-import opensuite.core.Issue;
+import ggsuite.core.HttpMessage;
+import ggsuite.core.HttpService;
+import ggsuite.core.Issue;
 
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -20,7 +20,7 @@ final class Prompts {
     private Prompts() {}
 
     static final String SYSTEM = """
-            You are the assistant inside Open Suite, an intercepting proxy and web security scanner. \
+            You are the assistant inside GG Suite, an intercepting proxy and web security scanner. \
             The person using it is a security tester working on applications they are authorised to test. \
             Be direct and specific: name the parameter, header or line you mean. \
             Format with short Markdown sections and fenced code blocks. Do not invent details that are not in the data you were given. \
@@ -49,7 +49,7 @@ final class Prompts {
         for (String line : head.split("\r?\n", -1)) {
             int c = line.indexOf(':');
             if (c > 0 && SECRET_HEADERS.contains(line.substring(0, c).trim().toLowerCase(Locale.ROOT))) {
-                out.append(line, 0, c + 1).append(" [redacted by Open Suite]");
+                out.append(line, 0, c + 1).append(" [redacted by GG Suite]");
             } else out.append(line);
             out.append('\n');
         }

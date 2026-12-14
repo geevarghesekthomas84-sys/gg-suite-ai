@@ -12,7 +12,7 @@ import java.util.HexFormat;
 import java.util.Properties;
 
 /**
- * The extension's own settings, in {@code ~/.opensuite/ai-assist.properties}.
+ * The extension's own settings, in {@code ~/.ggsuite/ai-assist.properties}.
  * They are kept out of the suite's settings, which travel inside saved project
  * files: API keys must never end up in a project someone shares. On systems with
  * POSIX permissions the file is readable by its owner only.
@@ -24,7 +24,7 @@ public final class AiConfig {
     private final Path file;
     private final Properties p = new Properties();
 
-    public AiConfig() { this(Path.of(System.getProperty("user.home"), ".opensuite", "ai-assist.properties")); }
+    public AiConfig() { this(Path.of(System.getProperty("user.home"), ".ggsuite", "ai-assist.properties")); }
 
     public AiConfig(Path file) {
         this.file = file;
@@ -75,7 +75,7 @@ public final class AiConfig {
         try {
             Files.createDirectories(file.getParent());
             Path tmp = file.resolveSibling(file.getFileName() + ".tmp");
-            try (OutputStream out = Files.newOutputStream(tmp)) { p.store(out, "Open Suite AI assistant: provider settings and keys. Keep this file private."); }
+            try (OutputStream out = Files.newOutputStream(tmp)) { p.store(out, "GG Suite AI assistant: provider settings and keys. Keep this file private."); }
             try { Files.setPosixFilePermissions(tmp, PosixFilePermissions.fromString("rw-------")); } catch (UnsupportedOperationException | IOException ignored) { }
             Files.move(tmp, file, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
         } catch (IOException ignored) { }

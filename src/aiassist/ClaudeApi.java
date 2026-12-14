@@ -21,7 +21,7 @@ import java.util.function.Consumer;
  * The Claude Messages API over plain HTTP with streaming.
  *
  * The official Anthropic Java SDK is the usual way to call it; it is not used
- * here because Open Suite takes no dependencies beyond the JDK and the jars it
+ * here because GG Suite takes no dependencies beyond the JDK and the jars it
  * vendors, and this extension keeps to that.
  *
  * Each assistant turn keeps its full list of content blocks (thinking blocks

@@ -16,12 +16,12 @@ import java.util.Map;
 
 /**
  * Connects an MCP client that starts a program (standard input and output) to
- * the MCP server inside a running Open Suite. Run it as
- * {@code java -cp opensuite-ai.jar aiassist.McpBridge}.
+ * the MCP server inside a running GG Suite. Run it as
+ * {@code java -cp ggsuite-ai.jar aiassist.McpBridge}.
  *
- * It finds the server's address and token in {@code ~/.opensuite/ai-mcp.json},
- * which Open Suite writes while the server runs, so client configurations hold no
- * secret. It needs only the JDK: Open Suite's own classes are not on its path.
+ * It finds the server's address and token in {@code ~/.ggsuite/ai-mcp.json},
+ * which GG Suite writes while the server runs, so client configurations hold no
+ * secret. It needs only the JDK: GG Suite's own classes are not on its path.
  * Standard output carries protocol messages only; anything else goes to standard error.
  */
 public final class McpBridge {
@@ -29,7 +29,7 @@ public final class McpBridge {
 
     public static void main(String[] args) throws Exception {
         PrintStream out = new PrintStream(System.out, true, StandardCharsets.UTF_8);
-        Path endpoint = Path.of(System.getProperty("user.home"), ".opensuite", "ai-mcp.json");
+        Path endpoint = Path.of(System.getProperty("user.home"), ".ggsuite", "ai-mcp.json");
         for (int i = 0; i + 1 < args.length; i++) if (args[i].equals("--endpoint")) endpoint = Path.of(args[i + 1]);
         HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build();
         BufferedReader in = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8));
@@ -40,8 +40,8 @@ public final class McpBridge {
             try {
                 answer = forward(http, endpoint, line);
             } catch (Exception e) {
-                System.err.println("open-suite bridge: " + e.getMessage());
-                answer = failure(line, "Open Suite is not reachable: start it, then turn on the MCP server under ai > Agents. (" + e.getMessage() + ")");
+                System.err.println("gg-suite bridge: " + e.getMessage());
+                answer = failure(line, "GG Suite is not reachable: start it, then turn on the MCP server under ai > Agents. (" + e.getMessage() + ")");
             }
             if (answer != null && !answer.isBlank()) out.println(answer.replace("\r", "").replace("\n", ""));
         }
@@ -62,7 +62,7 @@ public final class McpBridge {
         return r.body();
     }
 
-    /** A JSON-RPC error answer. Kept here, not in the server, so the bridge loads without Open Suite's classes. */
+    /** A JSON-RPC error answer. Kept here, not in the server, so the bridge loads without GG Suite's classes. */
     static String rpcError(Object id, int code, String message) {
         return Json.write(Json.map("jsonrpc", "2.0", "id", id, "error", Json.map("code", (long) code, "message", message)));
     }

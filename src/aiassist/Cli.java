@@ -116,7 +116,7 @@ final class Cli implements Provider {
                 ? Json.write(Json.map("event", "user", "message", Json.map("content", text))) + "\n"
                 : text;
 
-        Path work = Files.createTempDirectory("opensuite-ai-");
+        Path work = Files.createTempDirectory("ggsuite-ai-");
         Path out = work.resolve("answer.txt");
         Process p = new ProcessBuilder(command(out)).directory(work.toFile()).start();
         call.onCancel(() -> kill(p));

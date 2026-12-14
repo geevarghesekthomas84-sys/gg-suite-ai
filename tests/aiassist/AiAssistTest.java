@@ -1,12 +1,12 @@
 package aiassist;
 
 import com.sun.net.httpserver.HttpServer;
-import opensuite.core.HttpMessage;
-import opensuite.core.HttpService;
-import opensuite.core.Issue;
-import opensuite.core.LogEntry;
-import opensuite.core.Scope;
-import opensuite.core.SuiteContext;
+import ggsuite.core.HttpMessage;
+import ggsuite.core.HttpService;
+import ggsuite.core.Issue;
+import ggsuite.core.LogEntry;
+import ggsuite.core.Scope;
+import ggsuite.core.SuiteContext;
 
 import java.io.OutputStream;
 import java.net.InetSocketAddress;
@@ -68,7 +68,7 @@ public class AiAssistTest {
         String raw = "POST /login?next=/ HTTP/1.1\r\nHost: t.example\r\nCookie: sid=SECRET1\r\nAuthorization: Bearer SECRET2\r\nContent-Length: 13\r\n\r\nuser=admin&x=";
         HttpMessage m = new HttpMessage(raw.getBytes(StandardCharsets.ISO_8859_1));
         String text = Prompts.message(m, true, 10_000);
-        check("cookie masked", !text.contains("SECRET1") && text.contains("Cookie: [redacted by Open Suite]"));
+        check("cookie masked", !text.contains("SECRET1") && text.contains("Cookie: [redacted by GG Suite]"));
         check("authorization masked", !text.contains("SECRET2"));
         check("body kept", text.contains("user=admin"));
         check("unmasked when asked", Prompts.message(m, false, 10_000).contains("SECRET1"));
@@ -279,7 +279,7 @@ public class AiAssistTest {
 
             Object init = rpc(http, url, token, "initialize", Json.map("protocolVersion", "2025-03-26", "capabilities", Json.map(), "clientInfo", Json.map("name", "t", "version", "1")));
             eq("protocol version echoed", "2025-03-26", Json.at(init, "result", "protocolVersion"));
-            eq("server name", "open-suite", Json.at(init, "result", "serverInfo", "name"));
+            eq("server name", "gg-suite", Json.at(init, "result", "serverInfo", "name"));
 
             Object tools = rpc(http, url, token, "tools/list", Json.map());
             eq("tool count", 8, Json.arr(Json.at(tools, "result", "tools")).size());
@@ -305,7 +305,7 @@ public class AiAssistTest {
             Object unknown = rpc(http, url, token, "nope", Json.map());
             eq("unknown method", -32601L, Json.at(unknown, "error", "code"));
 
-            // The bridge carries stdin to the server and its answers to stdout, without Open Suite's classes.
+            // The bridge carries stdin to the server and its answers to stdout, without GG Suite's classes.
             if (bridgeClasspath != null) {
                 Process p = new ProcessBuilder(Path.of(System.getProperty("java.home"), "bin", "java").toString(),
                         "-cp", bridgeClasspath, "aiassist.McpBridge", "--endpoint", McpServer.endpointFile(cfg).toString()).start();
@@ -362,7 +362,7 @@ public class AiAssistTest {
         int b = text.indexOf("Body");
         check("bold kept as formatting", javax.swing.text.StyleConstants.isBold(doc[0].getCharacterElement(b).getAttributes()));
         int c = text.indexOf("curl -i https");
-        check("code block in a fixed font", javax.swing.text.StyleConstants.getFontFamily(doc[0].getCharacterElement(c).getAttributes()).equals(opensuite.ui.Ui.MONO.getFamily()));
+        check("code block in a fixed font", javax.swing.text.StyleConstants.getFontFamily(doc[0].getCharacterElement(c).getAttributes()).equals(ggsuite.ui.Ui.MONO.getFamily()));
     }
 
     @SuppressWarnings("unchecked")

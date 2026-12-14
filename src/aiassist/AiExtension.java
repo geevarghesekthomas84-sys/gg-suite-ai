@@ -1,11 +1,11 @@
 package aiassist;
 
-import opensuite.core.ExtensionHooks;
-import opensuite.core.HttpMessage;
-import opensuite.core.HttpService;
-import opensuite.core.LogEntry;
-import opensuite.core.SuiteContext;
-import opensuite.core.ToolModule;
+import ggsuite.core.ExtensionHooks;
+import ggsuite.core.HttpMessage;
+import ggsuite.core.HttpService;
+import ggsuite.core.LogEntry;
+import ggsuite.core.SuiteContext;
+import ggsuite.core.ToolModule;
 
 import java.net.http.HttpClient;
 import java.time.Duration;
@@ -18,7 +18,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 
 /**
- * Optional AI assistant for Open Suite. Open Suite itself ships no AI features;
+ * Optional AI assistant for GG Suite. GG Suite itself ships no AI features;
  * this extension adds them for those who want them, and nothing is sent anywhere
  * until it is loaded and asked.
  *
@@ -35,7 +35,7 @@ import java.util.concurrent.TimeUnit;
  */
 public class AiExtension implements ToolModule {
     private final AiConfig cfg = new AiConfig();
-    private final ExecutorService work = Executors.newThreadPerTaskExecutor(Thread.ofVirtual().name("opensuite-ai-", 0).factory());
+    private final ExecutorService work = Executors.newThreadPerTaskExecutor(Thread.ofVirtual().name("ggsuite-ai-", 0).factory());
     private final HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(15)).build();
     private final Map<String, Provider> providers = new LinkedHashMap<>();
     private SuiteContext ctx;

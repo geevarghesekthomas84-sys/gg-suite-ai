@@ -1,12 +1,12 @@
 package aiassist;
 
-import opensuite.core.HttpMessage;
-import opensuite.core.HttpService;
-import opensuite.core.Issue;
-import opensuite.core.SuiteContext;
-import opensuite.ui.Sections;
-import opensuite.ui.Theme;
-import opensuite.ui.Ui;
+import ggsuite.core.HttpMessage;
+import ggsuite.core.HttpService;
+import ggsuite.core.Issue;
+import ggsuite.core.SuiteContext;
+import ggsuite.ui.Sections;
+import ggsuite.ui.Theme;
+import ggsuite.ui.Ui;
 
 import javax.swing.*;
 import javax.swing.event.AncestorEvent;
@@ -559,7 +559,7 @@ final class AiPanel {
         mcpActions.addActionListener(e -> cfg.set(AiConfig.MCP_ACTIONS, String.valueOf(mcpActions.isSelected())));
 
         JPanel server = Sections.section("MCP server",
-                "Lets coding agents in your IDE or terminal (Claude Code, Codex, Antigravity, VS Code) read Open Suite's history, "
+                "Lets coding agents in your IDE or terminal (Claude Code, Codex, Antigravity, VS Code) read GG Suite's history, "
                         + "scope and findings, and open requests in Repeater. It listens on this computer only and needs a token.",
                 Ui.row(mcpOn, Ui.label("Port:"), mcpPort, mcpStatus), Sections.gap(6), mcpActions, Sections.gap(4),
                 Sections.text("With the second box ticked, agents may also send requests and start scans, but only to targets in "
@@ -576,7 +576,7 @@ final class AiPanel {
         copy.addActionListener(e -> copy(snippet.getText()));
         JScrollPane ss = new JScrollPane(snippet);
         JPanel connect = Sections.section("Connect a client",
-                "Add Open Suite to the agent once. It starts a small bridge that finds the running server by itself, so these settings hold no secret.",
+                "Add GG Suite to the agent once. It starts a small bridge that finds the running server by itself, so these settings hold no secret.",
                 Ui.row(Ui.label("Client:"), clientBox, copy), Sections.gap(6), Sections.fill(ss));
 
         activity = new JTextArea(8, 70);
@@ -637,7 +637,7 @@ final class AiPanel {
         try {
             return Path.of(AiExtension.class.getProtectionDomain().getCodeSource().getLocation().toURI()).toString();
         } catch (Exception e) {
-            return "opensuite-ai.jar";
+            return "ggsuite-ai.jar";
         }
     }
 
@@ -646,23 +646,23 @@ final class AiPanel {
         String java = javaExe(), jar = jarPath();
         List<String> args = List.of("-cp", jar, "aiassist.McpBridge");
         String text = switch (clientBox.getSelectedIndex()) {
-            case 0 -> "# Run once in a terminal:\nclaude mcp add --scope user open-suite -- \"" + java + "\" -cp \"" + jar + "\" aiassist.McpBridge\n\n"
-                    + "# Then in Claude Code: /mcp shows open-suite; ask, for example,\n# \"use open-suite to list the high findings and confirm the first one\".";
+            case 0 -> "# Run once in a terminal:\nclaude mcp add --scope user gg-suite -- \"" + java + "\" -cp \"" + jar + "\" aiassist.McpBridge\n\n"
+                    + "# Then in Claude Code: /mcp shows gg-suite; ask, for example,\n# \"use gg-suite to list the high findings and confirm the first one\".";
             case 1 -> "# Add to ~/.codex/config.toml (" + Path.of(System.getProperty("user.home"), ".codex", "config.toml") + "):\n\n"
-                    + "[mcp_servers.open-suite]\ncommand = '" + java + "'\nargs = ['-cp', '" + jar + "', 'aiassist.McpBridge']\n"
+                    + "[mcp_servers.gg-suite]\ncommand = '" + java + "'\nargs = ['-cp', '" + jar + "', 'aiassist.McpBridge']\n"
                     + "startup_timeout_sec = 20\n";
             case 2 -> "// Add under \"mcpServers\" in Antigravity's mcp_config.json\n// ("
                     + Path.of(System.getProperty("user.home"), ".gemini", "antigravity", "mcp_config.json")
                     + "; Agent panel > ⋯ > MCP Servers > Manage > View raw config):\n\n"
-                    + "\"open-suite\": " + Json.write(Json.map("command", java, "args", args)) + "\n";
+                    + "\"gg-suite\": " + Json.write(Json.map("command", java, "args", args)) + "\n";
             case 3 -> "// .vscode/mcp.json in a workspace, or the user mcp.json (Command Palette: MCP: Open User Configuration).\n"
                     + "// Cursor: ~/.cursor/mcp.json, under \"mcpServers\" instead of \"servers\".\n\n"
-                    + Json.write(Json.map("servers", Json.map("open-suite", Json.map("type", "stdio", "command", java, "args", args)))) + "\n";
+                    + Json.write(Json.map("servers", Json.map("gg-suite", Json.map("type", "stdio", "command", java, "args", args)))) + "\n";
             default -> {
                 String url = mcp != null && mcp.running() ? "http://127.0.0.1:" + mcp.port() + "/mcp" : "http://127.0.0.1:" + cfg.integer(AiConfig.MCP_PORT, 8770) + "/mcp";
                 yield "# Streamable HTTP, for clients that connect to a URL. This text holds the token: keep it private.\n"
                         + "URL:     " + url + "\nHeader:  Authorization: Bearer " + cfg.mcpToken() + "\n\n"
-                        + "# Claude Code over HTTP:\nclaude mcp add --scope user --transport http open-suite " + url
+                        + "# Claude Code over HTTP:\nclaude mcp add --scope user --transport http gg-suite " + url
                         + " --header \"Authorization: Bearer " + cfg.mcpToken() + "\"\n";
             }
         };
