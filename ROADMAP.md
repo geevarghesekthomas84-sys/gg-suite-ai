@@ -1,6 +1,6 @@
 # Roadmap
 
-GG Suite is developed in the open. Each feature below is present in the interface but not yet implemented. To implement one, open a pull request on [the main project](https://github.com/geevarghesekthomas84-sys/gg-suite). Accepted work is merged with full credit. To discuss a feature or request prioritisation, [open an issue](https://github.com/geevarghesekthomas84-sys/gg-suite/issues).
+GG Suite is developed in the open. Each feature below is present in the interface but not yet implemented. To implement one, open a pull request on [the main project](https://github.com/geevarghesekthomas84-sys/gg-suite-ai). Accepted work is merged with full credit. To discuss a feature or request prioritisation, [open an issue](https://github.com/geevarghesekthomas84-sys/gg-suite-ai/issues).
 
 Reference codes are stable: quote one in an issue or pull request title. Large features are split so that each entry can be completed independently.
 

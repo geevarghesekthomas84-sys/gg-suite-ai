@@ -10,7 +10,7 @@ lead: GG Suite holds a position of trust on the machine it runs on, so security 
 
 GG Suite is a security testing tool and holds a position of trust on the machines it runs on: it installs a per-user certificate authority for TLS interception, records the full traffic that passes through it and drives an embedded scan engine. Bugs in that surface are taken seriously.
 
-This page summarises the project's policy. The authoritative text is [SECURITY.md in the repository](https://github.com/geevarghesekthomas84-sys/gg-suite/blob/main/SECURITY.md); if the two ever disagree, follow SECURITY.md.
+This page summarises the project's policy. The authoritative text is [SECURITY.md in the repository](https://github.com/geevarghesekthomas84-sys/gg-suite-ai/blob/main/SECURITY.md); if the two ever disagree, follow SECURITY.md.
 
 ## Report a vulnerability privately
 
@@ -37,7 +37,7 @@ If you cannot use that channel, open a regular issue containing no details and s
 - **An embedded scan engine.** The ZAP engine runs headless as its own process, driven over a local API, and a small GG Suite add-on extends it where its API falls short. All detection comes from ZAP. Everything the engine sends goes out through GG Suite, by a relay on the same machine that answers only the engine and asks it for a password it is given at each start, so your network settings (DNS overrides, upstream proxy servers, the SOCKS proxy, TLS settings and platform authentication) hold for scans as for the rest.
 - **An embedded browser profile.** The testing browser uses an isolated profile under `~/.ggsuite/browser`, already routed through the proxy and trusting the CA. That profile contains the session state used for browsing and scans; protect it as you would any logged-in browser profile.
 - **Authorised targets only.** Run scans and intercept traffic only against applications you own or are authorised to test. The engine is bound to the suite scope: a scan that cannot be bound to the scope fails rather than running unbounded. Set your scope before you scan.
-- **Local by design.** State is kept on your machine and is not sent to third-party services. There is no telemetry and no AI features, because sending traffic to a third-party model is not acceptable in the environments this tool is used in.
+- **Local by design.** State is kept on your machine and is not sent to third-party services. There is no telemetry. The built-in AI assistant sends nothing until you ask; it can run on a model on your own machine (LM Studio), masks credential headers first, and asks before the first send to any model that is not on your machine.
 
 ## Verify your download
 

@@ -98,7 +98,7 @@ Test a local build by hand (`./package-appimage.sh` makes
   summary, to compare by eye.
 - The second command refuses while a file is missing, makes the release public
   and latest, and verifies that the permanent links
-  `https://github.com/geevarghesekthomas84-sys/gg-suite/releases/latest/download/<file>`
+  `https://github.com/geevarghesekthomas84-sys/gg-suite-ai/releases/latest/download/<file>`
   resolve to the new tag.
 - When one file cannot be built for now (GitHub often has no Apple Silicon Mac
   free for hours, and a job that gets no machine is cancelled), publish the rest

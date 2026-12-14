@@ -27,9 +27,9 @@ import java.util.List;
 public final class Unbuilt {
 
     /** The canonical project that contributions (pull requests) go to. */
-    public static final String PROJECT_URL = "https://github.com/geevarghesekthomas84-sys/gg-suite";
+    public static final String PROJECT_URL = "https://github.com/geevarghesekthomas84-sys/gg-suite-ai";
     /** The documentation site, where every "documentation" link in the application leads. */
-    public static final String DOCS_URL = "https://geevarghesekthomas84-sys.github.io/gg-suite/docs/";
+    public static final String DOCS_URL = "https://geevarghesekthomas84-sys.github.io/gg-suite-ai/docs/";
 
     private static final List<Unbuilt> ALL = new ArrayList<>();
 

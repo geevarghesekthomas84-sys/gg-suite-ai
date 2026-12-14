@@ -12,9 +12,9 @@ Changes come in as pull requests from your own fork of the repository.
 2. **Clone your fork** and add the main repository as `upstream`, so you can
    keep your copy current:
 
-       git clone https://github.com/<your-user>/gg-suite.git
-       cd gg-suite
-       git remote add upstream https://github.com/geevarghesekthomas84-sys/gg-suite.git
+       git clone https://github.com/<your-user>/gg-suite-ai.git
+       cd gg-suite-ai
+       git remote add upstream https://github.com/geevarghesekthomas84-sys/gg-suite-ai.git
 
 3. **Create a branch** for the change, starting from an up-to-date `main`:
 
@@ -28,7 +28,7 @@ Changes come in as pull requests from your own fork of the repository.
 
        git push -u origin my-change
 
-6. **Open a pull request** from that branch to `main` on `geevarghesekthomas84-sys/gg-suite`.
+6. **Open a pull request** from that branch to `main` on `geevarghesekthomas84-sys/gg-suite-ai`.
    After the push, GitHub shows a "Compare & pull request" button on your fork.
    Say what the change does and why.
 

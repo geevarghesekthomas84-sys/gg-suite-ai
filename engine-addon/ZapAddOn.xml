@@ -4,7 +4,7 @@
     <status>release</status>
     <description>Holds scanner requests while a scan's session is being restored or the scan is paused, applies the scan's session, reports which rules an audit has run on which addresses, and takes in copies of GG Suite's proxy traffic for the passive checks.</description>
     <author>GG Suite</author>
-    <url>https://github.com/geevarghesekthomas84-sys/gg-suite</url>
+    <url>https://github.com/geevarghesekthomas84-sys/gg-suite-ai</url>
     <changes></changes>
     <extensions>
         <extension>ggsuite.gate.ExtensionGate</extension>

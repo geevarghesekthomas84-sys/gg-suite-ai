@@ -10,8 +10,8 @@
 # /gg-suite/download.html) and keeps links stable when a file is renamed.
 title: GG Suite
 description: Free and open-source web security testing - an intercepting proxy and web application security testing suite with Repeater, Intruder and Collaborator, powered by the ZAP engine.
-url: https://open-web-security.github.io
-baseurl: /gg-suite
+url: https://geevarghesekthomas84-sys.github.io
+baseurl: /gg-suite-ai
 permalink: pretty
 markdown: kramdown
 

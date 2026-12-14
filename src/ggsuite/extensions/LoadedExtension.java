@@ -39,6 +39,8 @@ final class LoadedExtension {
     /** Remove was asked for; the row goes once the extension's thread has ended. */
     volatile boolean removeWanted;
     volatile boolean autoReload = true;
+    /** Packed into the suite itself (the AI assistant): it loads on every start and is never written to the list. */
+    volatile boolean builtIn;
     volatile int impact;
     volatile String entryClass;
     volatile ExtensionClassLoader loader;

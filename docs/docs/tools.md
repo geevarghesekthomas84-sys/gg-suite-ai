@@ -8,7 +8,7 @@ lead: One window, one shared context, and a tool for every part of a web applica
 
 # Tools and reference
 
-GG Suite is a shell that hosts independent tools around one shared context. Traffic captured by the proxy goes into one message store; the site map, Logger and Dashboard update from it. All detection comes from the ZAP engine, which GG Suite drives headless over ZAP's local API. As [CONTRIBUTING.md](https://github.com/geevarghesekthomas84-sys/gg-suite/blob/main/CONTRIBUTING.md) puts it: "All detection is ZAP's; GG Suite keeps none of its own." A small add-on of our own runs inside the engine for the things its API does not offer, such as holding a paused scan's requests and reporting how far an audit has got on each address.
+GG Suite is a shell that hosts independent tools around one shared context. Traffic captured by the proxy goes into one message store; the site map, Logger and Dashboard update from it. All detection comes from the ZAP engine, which GG Suite drives headless over ZAP's local API. As [CONTRIBUTING.md](https://github.com/geevarghesekthomas84-sys/gg-suite-ai/blob/main/CONTRIBUTING.md) puts it: "All detection is ZAP's; GG Suite keeps none of its own." A small add-on of our own runs inside the engine for the things its API does not offer, such as holding a paused scan's requests and reporting how far an audit has got on each address.
 
 ## The toolset
 
@@ -58,7 +58,7 @@ There are two kinds of saved configuration to keep track of:
 
 ## Extensions
 
-An extension is a Java jar you add under **Extensions > Installed (Add)**. [CONTRIBUTING.md](https://github.com/geevarghesekthomas84-sys/gg-suite/blob/main/CONTRIBUTING.md) describes the contract:
+An extension is a Java jar you add under **Extensions > Installed (Add)**. [CONTRIBUTING.md](https://github.com/geevarghesekthomas84-sys/gg-suite-ai/blob/main/CONTRIBUTING.md) describes the contract:
 
 > "An extension is the same contract in a jar of its own, in a package outside `ggsuite`. Put the class in a jar and add the jar under Extensions > Installed (Add). Its entry point is the one class that implements `ggsuite.core.ToolModule` and has a public constructor with no arguments; if a jar has several, name the one to run in `META-INF/services/ggsuite.core.ToolModule`."
 
@@ -74,7 +74,7 @@ Extension libraries can go in the jar or in the folder under **Settings > Extens
 
 > "The list of extensions is kept in `~/.ggsuite/extensions.tsv`, and they load again at startup when "Automatically reload extensions on startup" and the row's Auto-reload box are both ticked."
 
-To develop an extension, read `CONTRACT.md` in the repository for the full tool contract, `SuiteContext` and the shared UI helpers. Contributions, including extensions, are welcome through pull requests; see [CONTRIBUTING.md](https://github.com/geevarghesekthomas84-sys/gg-suite/blob/main/CONTRIBUTING.md).
+To develop an extension, read `CONTRACT.md` in the repository for the full tool contract, `SuiteContext` and the shared UI helpers. Contributions, including extensions, are welcome through pull requests; see [CONTRIBUTING.md](https://github.com/geevarghesekthomas84-sys/gg-suite-ai/blob/main/CONTRIBUTING.md).
 
 ## Data storage and privacy
 
@@ -89,4 +89,4 @@ Local state lives in `~/.ggsuite/`:
 
 Suite-wide preferences are kept via Java user preferences (`ggsuite.v1`), while projects are wherever you saved them. GG Suite does not delete your projects or your `~/.ggsuite/` files when you update or remove the application.
 
-The CA is generated locally on first use and is never transmitted anywhere. Anyone who can read it can intercept the machine's proxied TLS traffic, so treat a copy of it as a credential. GG Suite keeps its state local: it does not send your traffic or settings to a third-party service, and there is no telemetry or tracking. There are no AI features by design, because sending traffic to a third-party model is not acceptable in the environments this tool is used in. See the [security page]({{ site.baseurl }}/docs/security/) for the trust boundaries and safe usage.
+The CA is generated locally on first use and is never transmitted anywhere. Anyone who can read it can intercept the machine's proxied TLS traffic, so treat a copy of it as a credential. GG Suite keeps its state local: it does not send your traffic or settings to a third-party service, and there is no telemetry or tracking. The built-in AI assistant sends nothing until you ask, and can use a model on your own machine so nothing leaves it. See the [security page]({{ site.baseurl }}/docs/security/) for the trust boundaries and safe usage.

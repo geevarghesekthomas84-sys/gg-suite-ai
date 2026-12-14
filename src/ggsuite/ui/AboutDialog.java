@@ -12,8 +12,8 @@ public final class AboutDialog {
 
     private AboutDialog() {}
 
-    private static final String REPO = "https://github.com/geevarghesekthomas84-sys/gg-suite";
-    private static final String SITE = "https://geevarghesekthomas84-sys.github.io/gg-suite/";
+    private static final String REPO = "https://github.com/geevarghesekthomas84-sys/gg-suite-ai";
+    private static final String SITE = "https://geevarghesekthomas84-sys.github.io/gg-suite-ai/";
     /** The project GG Suite is a fork of; the AGPL keeps its notice with the program. */
     private static final String UPSTREAM = "https://github.com/open-web-security/open-suite";
 

@@ -1,12 +1,9 @@
-# GG Suite AI
+# GG Suite AI assistant
 
-An optional extension for [GG Suite](https://github.com/geevarghesekthomas84-sys/gg-suite).
-
-GG Suite ships no AI features, and this extension does not change that: it
-lives in its own repository and is a separate jar that GG Suite never builds,
-packages or loads unless you add it.
-Load it on a machine and network where sending traffic to a model is allowed.
-With LM Studio, nothing leaves the computer.
+The AI features built into [GG Suite](https://github.com/geevarghesekthomas84-sys/gg-suite-ai).
+They come inside `ggsuite.jar` and load on every start, so there is nothing to
+install. Nothing is sent to a model until you ask, and with LM Studio nothing
+leaves the computer.
 
 It adds two things:
 
@@ -54,34 +51,25 @@ The prompt goes in on standard input. They are killed, with their child
 processes, when you press Stop. Captured traffic is text an attacker can write,
 so treat any agent's answer with that in mind.
 
-## Build and load
+## Build and test
 
-The extension compiles against GG Suite's own jar. Check out both
-repositories side by side and build GG Suite first:
+`./build.sh` at the top of the repository compiles this folder against the
+suite and packs it into `dist/ggsuite.jar` as `ggsuite/builtin/ggsuite-ai.jar`.
+At start GG Suite copies that jar to `~/.ggsuite/builtin/ggsuite-ai.jar` and
+loads it like an extension, on a thread of its own and held to the same
+limits, so a fault in it cannot hang the suite.
 
 ```sh
-git clone https://github.com/geevarghesekthomas84-sys/gg-suite.git
-git clone https://github.com/geevarghesekthomas84-sys/gg-suite-ai.git
-(cd gg-suite && ./build.sh)    # makes gg-suite/dist/ggsuite.jar
-cd gg-suite-ai
-./build.sh                       # makes dist/ggsuite-ai.jar
-./test.sh                        # offline tests; nothing reaches a real model
+./build.sh          # the suite, with the assistant inside
+bash ai/test.sh     # the assistant's offline tests; nothing reaches a real model
 ```
-
-For a GG Suite checkout elsewhere, set `GGSUITE=/path/to/gg-suite`, or
-point `GGSUITE_JAR` at the jar. The JDK in GG Suite's `jdk/` is used when
-present; otherwise you need JDK 25 on the PATH. On Windows, run the scripts in
-Git Bash.
-
-In GG Suite, choose **Extensions > Installed > Add**, pick Java, and choose
-`dist/ggsuite-ai.jar`. Tick Auto-reload to keep it loaded at every start.
 
 ## Connect a coding agent (MCP)
 
 Turn on **ai > Agents (MCP) > Run the MCP server**. It listens on `127.0.0.1`
 only (port 8770 by default), needs a token, and refuses requests from web pages.
 
-Clients start a small bridge, `java -cp ggsuite-ai.jar aiassist.McpBridge`.
+Clients start a small bridge, `java -cp ~/.ggsuite/builtin/ggsuite-ai.jar aiassist.McpBridge`.
 The bridge reads the server's address and token from `~/.ggsuite/ai-mcp.json`,
 so client settings hold no secret. The Agents page shows the exact lines for
 this machine; in outline:
@@ -89,7 +77,7 @@ this machine; in outline:
 **Claude Code**
 
 ```sh
-claude mcp add --scope user gg-suite -- "<java>" -cp "<path>/ggsuite-ai.jar" aiassist.McpBridge
+claude mcp add --scope user gg-suite -- "<java>" -cp "<home>/.ggsuite/builtin/ggsuite-ai.jar" aiassist.McpBridge
 ```
 
 **Codex**, in `~/.codex/config.toml`:
@@ -97,13 +85,13 @@ claude mcp add --scope user gg-suite -- "<java>" -cp "<path>/ggsuite-ai.jar" aia
 ```toml
 [mcp_servers.gg-suite]
 command = '<java>'
-args = ['-cp', '<path>/ggsuite-ai.jar', 'aiassist.McpBridge']
+args = ['-cp', '<home>/.ggsuite/builtin/ggsuite-ai.jar', 'aiassist.McpBridge']
 ```
 
 **Antigravity**, in `~/.gemini/antigravity/mcp_config.json` under `mcpServers`:
 
 ```json
-"gg-suite": {"command": "<java>", "args": ["-cp", "<path>/ggsuite-ai.jar", "aiassist.McpBridge"]}
+"gg-suite": {"command": "<java>", "args": ["-cp", "<home>/.ggsuite/builtin/ggsuite-ai.jar", "aiassist.McpBridge"]}
 ```
 
 **VS Code** (`.vscode/mcp.json`) and **Cursor** (`~/.cursor/mcp.json`) take the
@@ -131,8 +119,8 @@ the tool `ai agent`, and the Agents page logs every call.
 ## Files
 
 ```
-gg-suite-ai/
-  build.sh, test.sh         build and offline tests
+ai/
+  test.sh                   offline tests (the suite's build.sh builds this folder)
   src/aiassist/
     AiExtension.java        entry point: tab, menu items, start and stop
     AiPanel.java            the Assistant, Agents and Settings pages
@@ -148,4 +136,4 @@ gg-suite-ai/
 
 ## License
 
-AGPL-3.0, the same as GG Suite. See [LICENSE](LICENSE).
+AGPL-3.0, the same as the rest of GG Suite. See [LICENSE](../LICENSE).

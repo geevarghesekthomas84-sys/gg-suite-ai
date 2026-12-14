@@ -153,6 +153,8 @@ public class Main {
             frame.buildUi();
             // The extensions listed under Installed load again, each on a thread of its own; their tabs join the strip as each is ready.
             extensions.reloadOnStartup();
+            // The AI assistant comes inside the suite and loads the same way, every time.
+            extensions.loadBuiltIn(home);
 
             // Size to the scaled ideal, but never larger than the screen's work
             // area, so the window always fits even on a small laptop display.

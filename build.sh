@@ -20,6 +20,16 @@ case "$(uname -s)" in MINGW*|MSYS*|CYGWIN*) S=';' ;; *) S=':' ;; esac
 echo "Compiling..."
 SRCS=(); while IFS= read -r f; do SRCS+=("$f"); done < <(find src -name '*.java')
 javac -d build -cp "lib/*${S}build" "${SRCS[@]}"
+# The AI assistant (ai/) is compiled against the suite and packed inside it as a
+# jar of its own, which the suite loads at every start like an extension.
+echo "Building the AI assistant..."
+AI_OUT="$(mktemp -d)"
+AI_SRCS=(); while IFS= read -r f; do AI_SRCS+=("$f"); done < <(find ai/src -name '*.java')
+javac -encoding UTF-8 -d "$AI_OUT" -cp "lib/*${S}build" "${AI_SRCS[@]}"
+mkdir -p "$AI_OUT/META-INF/services" build/ggsuite/builtin
+echo "aiassist.AiExtension" > "$AI_OUT/META-INF/services/ggsuite.core.ToolModule"
+jar cf build/ggsuite/builtin/ggsuite-ai.jar -C "$AI_OUT" .
+rm -rf "$AI_OUT"
 echo "Copying resources..."
 mkdir -p build/ggsuite/ui/icons
 cp src/ggsuite/ui/icons/*.png build/ggsuite/ui/icons/ 2>/dev/null || true

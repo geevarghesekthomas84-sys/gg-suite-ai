@@ -11,7 +11,7 @@
 # fills in Checksums (SHA-256) in the release notes and publishes the release.
 #
 # The assets keep fixed names, so the permanent links
-#   https://github.com/geevarghesekthomas84-sys/gg-suite/releases/latest/download/ggsuite-linux-x64.appimage
+#   https://github.com/geevarghesekthomas84-sys/gg-suite-ai/releases/latest/download/ggsuite-linux-x64.appimage
 #   .../ggsuite-macos-arm64.dmg   .../ggsuite-macos-x64.dmg   .../ggsuite-windows-x64.zip
 #   .../ggsuite-linux-arm64.appimage   .../SHA256SUMS
 # always serve the newest release. The version is the release tag, and the app
@@ -28,7 +28,7 @@
 set -e
 DIR="$(cd "$(dirname "$0")" && pwd)"
 cd "$DIR"
-REPO="${GGSUITE_REPO:-geevarghesekthomas84-sys/gg-suite}"
+REPO="${GGSUITE_REPO:-geevarghesekthomas84-sys/gg-suite-ai}"
 ASSETS="ggsuite-linux-x64.appimage ggsuite-macos-arm64.dmg ggsuite-macos-x64.dmg ggsuite-windows-x64.zip ggsuite-linux-arm64.appimage"
 
 if [ "${1:-}" = "--publish" ]; then

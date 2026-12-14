@@ -153,6 +153,48 @@ public final class ExtensionLoader {
         changed();
     }
 
+    /** Where the suite's own jar carries the extensions that come with it: the AI assistant. */
+    static final String BUILT_IN = "/ggsuite/builtin/ggsuite-ai.jar";
+
+    /**
+     * Load the extensions that come inside the suite: the AI assistant. The jar
+     * packed into the suite is copied under the home folder (a class loader needs a
+     * file) whenever it differs from the copy there, and loaded like any other
+     * extension, on a thread of its own, so it is held to the same limits. It is
+     * not written to the list, so it loads on every start and an older copy of it
+     * listed there is not loaded twice.
+     */
+    public void loadBuiltIn(Path home) {
+        byte[] packed;
+        try (InputStream in = ExtensionLoader.class.getResourceAsStream(BUILT_IN)) {
+            if (in == null) return;                 // a build without them
+            packed = in.readAllBytes();
+        } catch (IOException e) {
+            Debug.error("the built-in extensions could not be read", e);
+            return;
+        }
+        Path jar = home.resolve("builtin").resolve("ggsuite-ai.jar");
+        try {
+            Files.createDirectories(jar.getParent());
+            if (!Files.isRegularFile(jar) || !java.util.Arrays.equals(Files.readAllBytes(jar), packed)) {
+                Path fresh = jar.resolveSibling("ggsuite-ai.jar.new");
+                Files.write(fresh, packed);
+                Files.move(fresh, jar, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            }
+        } catch (IOException e) {
+            // Another copy of the suite that is running holds the jar open: the copy already there is loaded.
+            Debug.log("the built-in extensions were not refreshed: " + e);
+            if (!Files.isRegularFile(jar)) return;
+        }
+        File file = jar.toFile();
+        for (LoadedExtension x : items) if (sameFile(x.file, file)) { x.builtIn = true; return; }
+        LoadedExtension x = new LoadedExtension("Java", file);
+        x.builtIn = true;
+        items.add(x);
+        changed();
+        start("extension-load-" + loads.incrementAndGet(), () -> load(x));
+    }
+
     /** Take the extension off the suite at once, and off the list once its thread has ended. A thread that will not stop keeps its row, to say so. */
     public void remove(LoadedExtension x) {
         if (!items.contains(x)) return;
@@ -511,6 +553,7 @@ public final class ExtensionLoader {
         if (listFile == null || closed) return;
         StringBuilder text = new StringBuilder(LIST_HEADER).append('\n');
         for (LoadedExtension x : items) {
+            if (x.builtIn) continue;
             text.append(x.type).append('\t').append(x.file.getAbsolutePath()).append('\t').append(x.autoReload).append('\n');
         }
         try {

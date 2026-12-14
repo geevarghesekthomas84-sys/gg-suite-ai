@@ -11,7 +11,7 @@ package ggsuite.proxy;
 final class StartPage {
     private StartPage() {}
 
-    private static final String HOME = "https://github.com/geevarghesekthomas84-sys/gg-suite";
+    private static final String HOME = "https://github.com/geevarghesekthomas84-sys/gg-suite-ai";
 
     /** The application icon, the GG mark on its dark tile, carried in the page. */
     private static final String LOGO =

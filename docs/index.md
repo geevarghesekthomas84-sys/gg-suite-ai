@@ -13,7 +13,7 @@ description: Free and open-source web security testing - an intercepting proxy a
       <div class="cta">
         <a class="btn btn-primary" href="{{ site.baseurl }}/download/">Download GG Suite</a>
         <a class="btn btn-ghost" href="{{ site.baseurl }}/docs/getting-started/">Get started</a>
-        <a class="btn btn-ghost" href="https://github.com/geevarghesekthomas84-sys/gg-suite">View on GitHub</a>
+        <a class="btn btn-ghost" href="https://github.com/geevarghesekthomas84-sys/gg-suite-ai">View on GitHub</a>
       </div>
       <p class="hero-note">One self-contained download per system. Java, the ZAP engine and the testing browser are bundled inside.</p>
     </div>
@@ -58,7 +58,7 @@ description: Free and open-source web security testing - an intercepting proxy a
         <li>{% include check.html %}<div><strong>Newest first, everywhere.</strong><span>History, logger, intruder results and collaborator interactions show what just happened at the top.</span></div></li>
         <li>{% include check.html %}<div><strong>One self-contained file.</strong><span>Every release carries its own Java runtime, scan engine and testing browser.</span></div></li>
         <li>{% include check.html %}<div><strong>Open and hackable.</strong><span>AGPL v3.0, with a documented tool contract and Java extensions loaded from a jar.</span></div></li>
-        <li>{% include check.html %}<div><strong>Built in the open.</strong><span>A public <a href="https://github.com/geevarghesekthomas84-sys/gg-suite/blob/main/ROADMAP.md">roadmap</a> and contributions credited in the repository. No AI features, by design.</span></div></li>
+        <li>{% include check.html %}<div><strong>Built in the open.</strong><span>A public <a href="https://github.com/geevarghesekthomas84-sys/gg-suite-ai/blob/main/ROADMAP.md">roadmap</a> and contributions credited in the repository. An AI assistant built in, local-first.</span></div></li>
       </ul>
     </div>
   </div>
@@ -110,7 +110,7 @@ description: Free and open-source web security testing - an intercepting proxy a
       <h3>From the terminal (Linux AppImage)</h3>
       <p>Fetch and start the latest Linux AppImage with one command. The permanent link always serves the newest release.</p>
       <pre class="copy"><code>f=ggsuite-linux-x64.appimage \
-  &amp;&amp; wget https://github.com/geevarghesekthomas84-sys/gg-suite/releases/latest/download/$f \
+  &amp;&amp; wget https://github.com/geevarghesekthomas84-sys/gg-suite-ai/releases/latest/download/$f \
   &amp;&amp; chmod +x $f \
   &amp;&amp; ./$f</code><button type="button" aria-label="Copy the command">Copy</button></pre>
       <p class="hero-note">Prefer step-by-step instructions? Read <a href="{{ site.baseurl }}/docs/getting-started/">getting started</a> or the <a href="{{ site.baseurl }}/download/">downloads and verification guide</a>.</p>
@@ -130,7 +130,7 @@ description: Free and open-source web security testing - an intercepting proxy a
       <details><summary>Which platforms are supported?</summary><p>64-bit Linux through an AppImage, macOS (Apple Silicon or Intel) through a disk image, and 64-bit Windows through a portable zip. Each bundles its own runtime, engine and browser. There are no Linux ARM64, Intel Mac or 32-bit builds yet.</p></details>
       <details><summary>Does anything need installing?</summary><p>No. Java, the scan engine and the testing browser are inside each download. On macOS you drag the app to Applications; on Windows you unpack the zip and run GGSuite.exe.</p></details>
       <details><summary>Is it really free?</summary><p>Yes. GG Suite is released under the GNU AGPL v3.0. Every capability is open, with nothing reserved for a paid edition.</p></details>
-      <details><summary>How can I contribute?</summary><p>Changes come in as pull requests from a fork. Read <a href="https://github.com/geevarghesekthomas84-sys/gg-suite/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> and pick an item from the <a href="https://github.com/geevarghesekthomas84-sys/gg-suite/blob/main/ROADMAP.md">public roadmap</a>.</p></details>
+      <details><summary>How can I contribute?</summary><p>Changes come in as pull requests from a fork. Read <a href="https://github.com/geevarghesekthomas84-sys/gg-suite-ai/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> and pick an item from the <a href="https://github.com/geevarghesekthomas84-sys/gg-suite-ai/blob/main/ROADMAP.md">public roadmap</a>.</p></details>
     </div>
   </div>
 </section>

@@ -55,3 +55,12 @@ jobs:
       - name: Test (macOS, Windows)
         if: runner.os != 'Linux'
         run: ./test.sh
+
+      # The AI assistant's offline tests: no model is reached.
+      - name: Test the AI assistant
+        if: runner.os == 'Linux'
+        run: xvfb-run -a bash ai/test.sh
+
+      - name: Test the AI assistant (macOS, Windows)
+        if: runner.os != 'Linux'
+        run: bash ai/test.sh
