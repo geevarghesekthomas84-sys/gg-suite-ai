@@ -43,26 +43,6 @@ f=ggsuite-linux-x64.appimage \
 
 ---
 
-## Free and open source
-
-GG Suite is free and open source software, released under the GNU AGPL v3.0 with
-no licence gate on anything. We stand with the organisations that make free and
-open source software possible - if GG Suite is useful to you, consider supporting them.
-
-<p align="center">
-<a href="https://www.fsf.org/"><img src="docs/images/orgs/fsf.png" height="32" alt="Free Software Foundation"></a>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-<a href="https://opensource.org/"><img src="docs/images/orgs/osi.svg" height="44" alt="Open Source Initiative"></a>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-<a href="https://sfconservancy.org/"><img src="docs/images/orgs/sfc.svg" height="40" alt="Software Freedom Conservancy"></a>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-<a href="https://fsfe.org/"><img src="docs/images/orgs/fsfe.svg" height="44" alt="Free Software Foundation Europe"></a>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-<a href="https://www.eff.org/"><img src="docs/images/orgs/eff.svg" height="32" alt="Electronic Frontier Foundation"></a>
-</p>
-
----
-
 ## Why we built it
 
 The most capable intercepting proxies are commercial and closed, with their most

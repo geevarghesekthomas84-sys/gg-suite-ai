@@ -25,20 +25,6 @@ description: Free and open-source web security testing - an intercepting proxy a
   </div>
 </section>
 
-<section class="osband" id="software-freedom">
-  <div class="wrap">
-    <h2>Free and open source</h2>
-    <p>GG Suite is released under the GNU AGPL v3.0. There is no paid tier and no feature gate, and the tools you use are the tools anyone can read and improve.</p>
-    <div class="os-logos">
-      <a href="https://www.fsf.org/"><img src="{{ site.baseurl }}/images/orgs/fsf.png" alt="Free Software Foundation" loading="lazy"></a>
-      <a href="https://www.opensource.org/"><img src="{{ site.baseurl }}/images/orgs/osi.svg" alt="Open Source Initiative" loading="lazy"></a>
-      <a href="https://sfconservancy.org/"><img src="{{ site.baseurl }}/images/orgs/sfc.svg" alt="Software Freedom Conservancy" loading="lazy"></a>
-      <a href="https://www.fsfe.org/"><img src="{{ site.baseurl }}/images/orgs/fsfe.svg" alt="Free Software Foundation Europe" loading="lazy"></a>
-      <a href="https://www.eff.org/"><img src="{{ site.baseurl }}/images/orgs/eff.svg" alt="Electronic Frontier Foundation" loading="lazy"></a>
-    </div>
-  </div>
-</section>
-
 <section class="band" id="features">
   <div class="wrap">
     <h2>Everything in one window</h2>

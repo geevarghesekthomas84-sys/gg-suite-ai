@@ -44,9 +44,6 @@
   --mark-ink:#14233b;
   --kbd-bg:#f5f7fb;
   --kbd-border:#dce4ee;
-  --logo-plate:transparent;
-  --logo-plate-border:transparent;
-  --logo-plate-opacity:.92;
   --focus-ring:var(--orange);
   --focus-ring-dark:#8cc8f5;
   --switch-bg:#eef2f8;
@@ -103,9 +100,6 @@
   --mark-ink:#0b0c0e;
   --kbd-bg:#171a21;
   --kbd-border:#484e5c;
-  --logo-plate:#f2f4f8;
-  --logo-plate-border:#c5cbd6;
-  --logo-plate-opacity:1;
   --focus-ring:#8cc8f5;
   --focus-ring-dark:#a8d6f8;
   --switch-bg:#0f1116;
@@ -162,9 +156,6 @@
     --mark-ink:#0b0c0e;
     --kbd-bg:#171a21;
     --kbd-border:#484e5c;
-    --logo-plate:#f2f4f8;
-    --logo-plate-border:#c5cbd6;
-    --logo-plate-opacity:1;
     --focus-ring:#8cc8f5;
     --focus-ring-dark:#a8d6f8;
     --switch-bg:#0f1116;
@@ -323,26 +314,11 @@ html:not(.js) .theme-switch{display:none}
 .hshot img{display:block;width:100%;border-radius:11px}
 .hero-note{color:var(--muted);font-size:.9rem;margin:14px 0 0}
 
-/* Open-source endorsement strip */
-.osband{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:34px 0}
-.osband h2{font-size:1.05rem;margin:0 0 6px;text-align:center}
-.osband p{color:var(--muted);text-align:center;max-width:46em;margin:0 auto 20px;font-size:.94rem}
-.os-logos{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;justify-content:center}
-.os-logos a{
-  display:inline-flex;align-items:center;
-  padding:7px 11px;border-radius:10px;
-  background:var(--logo-plate);border:1px solid var(--logo-plate-border);
-  opacity:var(--logo-plate-opacity);transition:opacity .15s ease,background-color .15s ease,border-color .15s ease;
-}
-.os-logos a:hover{opacity:1;border-color:var(--border-strong)}
-.os-logos img{height:40px;width:auto;max-width:160px;display:block}
-
 /* Feature band */
 .band{
   background:var(--band-bg);color:var(--band-ink);padding:76px 0;
   border-top:1px solid var(--band-border);border-bottom:1px solid var(--band-border);
 }
-.osband+.band{border-top:0}
 .band h2{color:var(--band-heading);margin:0 0 10px}
 .band .intro{color:var(--band-muted);max-width:40em;font-size:1.06rem;margin:0 0 36px}
 .band .grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start}
@@ -523,7 +499,6 @@ pre.copy button:hover{background:var(--code-btn-hover)}
   .hero{padding:40px 0}
   .pad,.band{padding:54px 0}
   .page-header{padding:38px 0 26px}
-  .os-logos img{height:30px;max-width:115px}
   .search-form{flex-direction:column}
   .search-form button{width:100%}
 }
