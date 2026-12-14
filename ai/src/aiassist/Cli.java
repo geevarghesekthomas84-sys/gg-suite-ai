@@ -85,7 +85,8 @@ final class Cli implements Provider {
 
     List<String> command(Path outFile) {
         String exe = executable();
-        List<String> c = new ArrayList<>(List.of(exe));
+        // Not on the PATH: the bare name, so the command can still be shown (send() refuses before running it).
+        List<String> c = new ArrayList<>(List.of(exe == null ? kind.exe : exe));
         String m = model();
         switch (kind) {
             case CLAUDE -> {
