@@ -1,7 +1,7 @@
 package slowly;
 
-import opensuite.core.SuiteContext;
-import opensuite.core.ToolModule;
+import ggsuite.core.SuiteContext;
+import ggsuite.core.ToolModule;
 
 import javax.swing.*;
 import java.io.Serializable;
@@ -14,7 +14,7 @@ import java.io.Serializable;
  */
 public class SlowExtension implements ToolModule {
     /** The system property that says how to misbehave. */
-    public static final String MODE = "opensuite.test.slow";
+    public static final String MODE = "ggsuite.test.slow";
 
     private SuiteContext ctx;
     private int issues, sites, later, settings, sends;

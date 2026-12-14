@@ -1,5 +1,5 @@
-import opensuite.core.LogEntry;
-import opensuite.core.SuiteContext;
+import ggsuite.core.LogEntry;
+import ggsuite.core.SuiteContext;
 
 import java.util.LinkedHashMap;
 import java.util.Map;

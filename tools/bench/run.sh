@@ -8,7 +8,7 @@ cd "$DIR"
 if [ -x "$DIR/jdk/bin/javac" ]; then export JAVA_HOME="$DIR/jdk"; export PATH="$DIR/jdk/bin:$PATH"; fi
 CLASSES="$(mktemp -d)"
 trap 'rm -rf "$CLASSES"' EXIT
-[ -d build/opensuite ] || { echo "Build first: ./build.sh"; exit 1; }
+[ -d build/ggsuite ] || { echo "Build first: ./build.sh"; exit 1; }
 javac -nowarn -d "$CLASSES" -cp "build:lib/*" tools/bench/*.java
-java ${BENCH_JAVA_OPTS:-} -Dopensuite.test.inMemorySettings=true -Djava.util.prefs.PreferencesFactory=opensuite.testkit.MemoryPreferences \
+java ${BENCH_JAVA_OPTS:-} -Dggsuite.test.inMemorySettings=true -Djava.util.prefs.PreferencesFactory=ggsuite.testkit.MemoryPreferences \
      -cp "$CLASSES:build:build-tests:lib/*" Bench "$@"

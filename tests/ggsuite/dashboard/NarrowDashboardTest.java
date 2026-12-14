@@ -1,0 +1,77 @@
+package ggsuite.dashboard;
+
+import ggsuite.testkit.Expect;
+import ggsuite.testkit.Harness;
+
+import javax.swing.JLabel;
+import javax.swing.JScrollPane;
+import javax.swing.SwingUtilities;
+import java.awt.Dimension;
+
+/** In a narrow window the Summary tab keeps its two cards whole and scrolls sideways instead of cutting their words. */
+public final class NarrowDashboardTest {
+
+    public void run() {
+        Harness.suite("narrow windows");
+
+        Harness.test("the summary cards keep their least width and scroll below it, and follow the window above it", () -> {
+            try {
+                SwingUtilities.invokeAndWait(() -> {
+                    DashboardTool.SummaryCards cards = new DashboardTool.SummaryCards();
+                    cards.add(new JLabel("a"));
+                    cards.add(new JLabel("b"));
+                    JScrollPane sp = new JScrollPane(cards);
+                    int least = DashboardTool.SummaryCards.least();
+
+                    sp.setSize(new Dimension(least / 2, 400));
+                    sp.doLayout(); sp.getViewport().doLayout();
+                    Expect.equal(cards.getWidth() >= least, true, "narrow: not squeezed below the least width");
+                    Expect.equal(sp.getHorizontalScrollBar().isVisible(), true, "narrow: the tab scrolls sideways");
+
+                    sp.setSize(new Dimension(least * 2, 400));
+                    sp.doLayout(); sp.getViewport().doLayout();
+                    Expect.equal(cards.getWidth(), sp.getViewport().getWidth(), "wide: the cards fill the tab");
+                    Expect.equal(sp.getHorizontalScrollBar().isVisible(), false, "wide: no scrollbar");
+                });
+            } catch (java.lang.reflect.InvocationTargetException e) {
+                throw e.getCause() instanceof RuntimeException r ? r : new RuntimeException(e.getCause());
+            } catch (InterruptedException e) { throw new RuntimeException(e); }
+        });
+
+        Harness.test("a card heading cut short gives its whole title as a tooltip, and one shown whole gives none", () -> {
+            try {
+                DashboardTool d = new DashboardTool();
+                java.lang.reflect.Method m = DashboardTool.class.getDeclaredMethod("sectionHeader",
+                        String.class, javax.swing.Icon.class, String.class, Runnable.class);
+                m.setAccessible(true);
+                SwingUtilities.invokeAndWait(() -> {
+                    try {
+                        javax.swing.JComponent card = (javax.swing.JComponent) m.invoke(d, "Most serious vulnerabilities found (live)", null, null, null);
+                        JLabel h = (JLabel) card.getClientProperty("heading");
+                        Expect.notNull(h, "the heading is there");
+                        Dimension whole = h.getPreferredSize();
+                        h.setSize(whole);
+                        Expect.equal(h.getToolTipText(), null, "shown whole: no tooltip");
+                        h.setSize(new Dimension(whole.width / 2, whole.height));
+                        Expect.equal(h.getToolTipText(), h.getText(), "cut short: the whole title");
+                    } catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
+                });
+            } catch (java.lang.reflect.InvocationTargetException e) {
+                throw e.getCause() instanceof RuntimeException r ? r : new RuntimeException(e.getCause());
+            } catch (Exception e) { throw new RuntimeException(e); }
+        });
+
+        Harness.test("a welcome sketch wider than its half is drawn smaller, never cut, and never below 0.4", () -> {
+            Expect.equal(ggsuite.ui.ToolIntro.fit(600, 700, 446, 408, 16), 1.0, "it fits: full size");
+            double k = ggsuite.ui.ToolIntro.fit(400, 700, 446, 408, 16);
+            Expect.equal(k < 1.0 && 446 * k <= 400 - 32 + 0.001, true, "narrow: fits inside the margins");
+            Expect.equal(ggsuite.ui.ToolIntro.fit(50, 50, 446, 408, 16), 0.4, "tiny: a floor");
+        });
+
+        Harness.test("the Discover hero sentence keeps its width where it fits and shrinks in proportion where it does not", () -> {
+            Expect.equal(ggsuite.discover.DiscoverTool.blurbWidth(560, 700, 800), 560, "fits: unchanged");
+            Expect.equal(ggsuite.discover.DiscoverTool.blurbWidth(560, 700, 350), 280, "half the room: half the width");
+            Expect.equal(ggsuite.discover.DiscoverTool.blurbWidth(560, 700, 100), 176, "tiny room: the floor of 220 shown");
+        });
+    }
+}

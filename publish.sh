@@ -11,9 +11,9 @@
 # fills in Checksums (SHA-256) in the release notes and publishes the release.
 #
 # The assets keep fixed names, so the permanent links
-#   https://github.com/open-web-security/open-suite/releases/latest/download/opensuite-linux-x64.appimage
-#   .../opensuite-macos-arm64.dmg   .../opensuite-macos-x64.dmg   .../opensuite-windows-x64.zip
-#   .../opensuite-linux-arm64.appimage   .../SHA256SUMS
+#   https://github.com/geevarghesekthomas84-sys/gg-suite/releases/latest/download/ggsuite-linux-x64.appimage
+#   .../ggsuite-macos-arm64.dmg   .../ggsuite-macos-x64.dmg   .../ggsuite-windows-x64.zip
+#   .../ggsuite-linux-arm64.appimage   .../SHA256SUMS
 # always serve the newest release. The version is the release tag, and the app
 # shows it in its title bar and about box.
 #
@@ -28,8 +28,8 @@
 set -e
 DIR="$(cd "$(dirname "$0")" && pwd)"
 cd "$DIR"
-REPO="${OPENSUITE_REPO:-open-web-security/open-suite}"
-ASSETS="opensuite-linux-x64.appimage opensuite-macos-arm64.dmg opensuite-macos-x64.dmg opensuite-windows-x64.zip opensuite-linux-arm64.appimage"
+REPO="${GGSUITE_REPO:-geevarghesekthomas84-sys/gg-suite}"
+ASSETS="ggsuite-linux-x64.appimage ggsuite-macos-arm64.dmg ggsuite-macos-x64.dmg ggsuite-windows-x64.zip ggsuite-linux-arm64.appimage"
 
 if [ "${1:-}" = "--publish" ]; then
     TS="${2:?usage: ./publish.sh --publish <timestamp> [--without <file>]... [--why <text>]}"
@@ -152,7 +152,7 @@ git fetch -q origin main
 SHA="$(git rev-parse HEAD)"
 TS="$(date -u +%Y%m%d-%H%M%S)"
 echo ">> drafting $TS for $SHA"
-gh release create "$TS" --repo "$REPO" --draft --target "$SHA" --title "Open Suite $TS" --notes-file "$NOTES" >/dev/null
+gh release create "$TS" --repo "$REPO" --draft --target "$SHA" --title "GG Suite $TS" --notes-file "$NOTES" >/dev/null
 for wf in linux-app.yml macos-app.yml windows-app.yml; do
     gh workflow run "$wf" --repo "$REPO" --ref main -f release="$TS" -f commit="$SHA"
 done

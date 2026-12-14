@@ -1,7 +1,7 @@
 package fakeruntime;
 
-import opensuite.core.SuiteContext;
-import opensuite.core.ToolModule;
+import ggsuite.core.SuiteContext;
+import ggsuite.core.ToolModule;
 
 import javax.script.AbstractScriptEngine;
 import javax.script.Bindings;

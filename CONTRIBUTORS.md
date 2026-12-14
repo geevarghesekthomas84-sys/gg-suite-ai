@@ -1,12 +1,13 @@
 # Contributors
 
-Open Suite is built by its community. Everyone whose change has landed is listed
-here. If your change was merged and you are not yet on this list, say so and you
+GG Suite is a fork of [Open Suite](https://github.com/open-web-security/open-suite), built by its community. Everyone
+whose change has landed, in GG Suite or in Open Suite before it, is listed here. If your change was merged and you are not yet on this list, say so and you
 will be added.
 
 ## Maintainers
 
-- open-web-security - project maintainer; reviews and merges contributions, maintains releases.
+- geevarghesekthomas84-sys - GG Suite maintainer.
+- open-web-security - Open Suite (upstream) maintainer; reviewed and merged the contributions below, maintained its releases.
 
 ## Contributors
 

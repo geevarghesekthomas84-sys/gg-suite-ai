@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Search the documentation
-description: Search every page of the Open Suite documentation, locally in your browser.
+description: Search every page of the GG Suite documentation, locally in your browser.
 search-exclude: true
 ---
 

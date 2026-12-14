@@ -8,11 +8,11 @@
 # It turns on the REST API (loopback, no key) in this user's settings, so it is
 # meant for a throwaway machine such as a CI runner. It needs a display: the
 # workflow gives it a virtual one. Usage:
-#   tools/smoke-test-linux.sh [path/to/opensuite-linux-<x64|arm64>.appimage]
+#   tools/smoke-test-linux.sh [path/to/ggsuite-linux-<x64|arm64>.appimage]
 set -euo pipefail
 DIR="$(cd "$(dirname "$0")/.." && pwd)"
 case "$(uname -m)" in aarch64) NAME=arm64 ;; *) NAME=x64 ;; esac
-APP="${1:-$DIR/dist/opensuite-linux-$NAME.appimage}"
+APP="${1:-$DIR/dist/ggsuite-linux-$NAME.appimage}"
 JAVA="$DIR/jdk/bin/java"
 # A CI runner has no FUSE: the AppImage unpacks itself and runs from there.
 export APPIMAGE_EXTRACT_AND_RUN=1
@@ -25,12 +25,12 @@ cleanup() {
 }
 trap cleanup EXIT
 # The app itself, not the AppImage's own small starter in front of it.
-app_pids() { pgrep -f 'usr/bin/OpenSuite' || true; }
+app_pids() { pgrep -f 'usr/bin/GGSuite' || true; }
 # On a failure: what the scan said of itself, what the target was asked for, and what the engine logged about its browser.
 report() {
     echo "--- the scan"; curl -s "http://127.0.0.1:1337/v0.1/scan/1" 2>/dev/null || true; echo
     [ -f "$WORK/target.log" ] && { echo "--- requests the target received"; sort -u "$WORK/target.log" | head -40; }
-    for log in "$HOME"/.opensuite/engine/work/run-*/zap.log; do
+    for log in "$HOME"/.ggsuite/engine/work/run-*/zap.log; do
         [ -f "$log" ] || continue
         echo "--- the engine on its browser crawl ($log)"
         grep -iE 'ajax|selenium|webdriver|chrom|browser| WARN | ERROR ' "$log" | tail -60 || true
@@ -73,7 +73,7 @@ curl -fs -o /dev/null http://127.0.0.1:8765/ || fail "the test target did not st
 
 cat > "$WORK/Prefs.java" <<'EOF'
 public class Prefs { public static void main(String[] a) throws Exception {
-    var p = java.util.prefs.Preferences.userRoot().node("opensuite.v1");
+    var p = java.util.prefs.Preferences.userRoot().node("ggsuite.v1");
     p.put("rest.running", "true"); p.put("rest.noKey", "true"); p.flush(); } }
 EOF
 "$JAVA" "$WORK/Prefs.java"
@@ -101,12 +101,12 @@ if [ "$via" != 200 ]; then
 fi
 ok "HTTP through the proxy"
 # The proxy carries traffic a few seconds before the app's own pages
-# (http://opensuite/) answer through it, so wait for those as well.
+# (http://ggsuite/) answer through it, so wait for those as well.
 for _ in $(seq 1 60); do
-    curl -fs -x http://127.0.0.1:8080 http://opensuite/cert/der -o "$WORK/ca.der" && break
+    curl -fs -x http://127.0.0.1:8080 http://ggsuite/cert/der -o "$WORK/ca.der" && break
     sleep 1
 done
-[ -s "$WORK/ca.der" ] || fail "the proxy's CA certificate at http://opensuite/cert/der"
+[ -s "$WORK/ca.der" ] || fail "the proxy's CA certificate at http://ggsuite/cert/der"
 openssl x509 -inform der -in "$WORK/ca.der" -out "$WORK/ca.pem"
 [ "$(curl -s -o /dev/null -w '%{http_code}' --cacert "$WORK/ca.pem" -x http://127.0.0.1:8080 https://example.com/)" = 200 ] \
     || fail "HTTPS through the proxy, trusting its CA"
@@ -127,12 +127,12 @@ ok "reflected XSS found"
 grep -q '^/js-only-page' "$WORK/target.log" || fail "the browser crawl did not reach the page only script links to"
 ok "browser crawl reached the script-only page"
 
-ENGINE="$(pgrep -f "$HOME/.opensuite/engine/zap-" || true)"
+ENGINE="$(pgrep -f "$HOME/.ggsuite/engine/zap-" || true)"
 [ -n "$ENGINE" ] || fail "no engine process found"
 [ -n "$(app_pids)" ] || fail "no app process found"
 app_pids | xargs -r kill -9; APP_PID=""
 for _ in $(seq 1 30); do
-    left="$(pgrep -f "$HOME/.opensuite/engine/zap-|usr/lib/browser/" || true)"
+    left="$(pgrep -f "$HOME/.ggsuite/engine/zap-|usr/lib/browser/" || true)"
     [ -z "$left" ] && break
     sleep 1
 done

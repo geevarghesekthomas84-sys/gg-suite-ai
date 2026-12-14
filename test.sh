@@ -26,18 +26,18 @@ rm -rf build && mkdir -p build
 APP_SRCS=(); while IFS= read -r f; do APP_SRCS+=("$f"); done < <(find src -name '*.java')
 javac -nowarn -d build -cp "lib/*${S}build" "${APP_SRCS[@]}"
 # The SQL injection lists are data files beside their classes.
-mkdir -p build/opensuite/intruder/sqli
-cp src/opensuite/intruder/sqli/*.txt build/opensuite/intruder/sqli/
-mkdir -p build/opensuite/intruder/lists
-cp src/opensuite/intruder/lists/*.txt build/opensuite/intruder/lists/
-mkdir -p build/opensuite/proxy/addons
-cp -r src/opensuite/proxy/addons/. build/opensuite/proxy/addons/
+mkdir -p build/ggsuite/intruder/sqli
+cp src/ggsuite/intruder/sqli/*.txt build/ggsuite/intruder/sqli/
+mkdir -p build/ggsuite/intruder/lists
+cp src/ggsuite/intruder/lists/*.txt build/ggsuite/intruder/lists/
+mkdir -p build/ggsuite/proxy/addons
+cp -r src/ggsuite/proxy/addons/. build/ggsuite/proxy/addons/
 
 echo "Compiling tests..."
 rm -rf build-tests && mkdir -p build-tests
 TEST_SRCS=(); while IFS= read -r f; do TEST_SRCS+=("$f"); done < <(find tests -name '*.java')
-# The engine add-on's own rules have no engine in them, so they are tested here against what Open Suite writes for them.
-TEST_SRCS+=("engine-addon/opensuite/gate/GateRules.java" "engine-addon/opensuite/gate/RuleSteps.java" "engine-addon/opensuite/gate/Outcomes.java")
+# The engine add-on's own rules have no engine in them, so they are tested here against what GG Suite writes for them.
+TEST_SRCS+=("engine-addon/ggsuite/gate/GateRules.java" "engine-addon/ggsuite/gate/RuleSteps.java" "engine-addon/ggsuite/gate/Outcomes.java")
 javac -nowarn -d build-tests -cp "lib/*${S}build" "${TEST_SRCS[@]}"
 
 echo "Running tests..."
@@ -56,4 +56,4 @@ if command -v cygpath >/dev/null 2>&1; then PREFS="$(cygpath -m "$PREFS")"; fi
 # Temporary files the tests make go under the same folder, so a run leaves
 # nothing behind in the system's temporary folder.
 mkdir -p "$PREFS/tmp"
-java -Djava.io.tmpdir="$PREFS/tmp" -Dopensuite.fontSize=11 -Dopensuite.test.inMemorySettings=true -Djava.util.prefs.PreferencesFactory=opensuite.testkit.MemoryPreferences -cp "lib/*${S}build${S}build-tests" RunTests
+java -Djava.io.tmpdir="$PREFS/tmp" -Dggsuite.fontSize=11 -Dggsuite.test.inMemorySettings=true -Djava.util.prefs.PreferencesFactory=ggsuite.testkit.MemoryPreferences -cp "lib/*${S}build${S}build-tests" RunTests

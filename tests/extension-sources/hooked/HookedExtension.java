@@ -1,10 +1,10 @@
 package hooked;
 
-import opensuite.core.ExtensionHooks;
-import opensuite.core.HttpMessage;
-import opensuite.core.HttpService;
-import opensuite.core.SuiteContext;
-import opensuite.core.ToolModule;
+import ggsuite.core.ExtensionHooks;
+import ggsuite.core.HttpMessage;
+import ggsuite.core.HttpService;
+import ggsuite.core.SuiteContext;
+import ggsuite.core.ToolModule;
 
 import javax.swing.JComponent;
 import javax.swing.JLabel;

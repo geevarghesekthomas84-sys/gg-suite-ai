@@ -1,10 +1,10 @@
 # Roadmap
 
-Open Suite is developed in the open. Each feature below is present in the interface but not yet implemented. To implement one, open a pull request on [the main project](https://github.com/open-web-security/open-suite). Accepted work is merged with full credit. To discuss a feature or request prioritisation, [open an issue](https://github.com/open-web-security/open-suite/issues).
+GG Suite is developed in the open. Each feature below is present in the interface but not yet implemented. To implement one, open a pull request on [the main project](https://github.com/geevarghesekthomas84-sys/gg-suite). Accepted work is merged with full credit. To discuss a feature or request prioritisation, [open an issue](https://github.com/geevarghesekthomas84-sys/gg-suite/issues).
 
 Reference codes are stable: quote one in an issue or pull request title. Large features are split so that each entry can be completed independently.
 
-This file is generated from the registry in `src/opensuite/ui/Unbuilt.java`, which also drives the Roadmap tab under Discover; do not edit it by hand.
+This file is generated from the registry in `src/ggsuite/ui/Unbuilt.java`, which also drives the Roadmap tab under Discover; do not edit it by hand.
 
 ## Extensions
 
@@ -14,7 +14,7 @@ This file is generated from the registry in `src/opensuite/ui/Unbuilt.java`, whi
 
 ## Android device
 
-Planned, and not in the interface yet: an Android device inside Open Suite, for testing mobile apps without a phone. It runs the standard Android Emulator with its free rootable images, and comes up already set to send its traffic through the proxy.
+Planned, and not in the interface yet: an Android device inside GG Suite, for testing mobile apps without a phone. It runs the standard Android Emulator with its free rootable images, and comes up already set to send its traffic through the proxy.
 
 | Feature | Reference |
 |---|---|
@@ -27,7 +27,7 @@ Planned, and not in the interface yet: an Android device inside Open Suite, for 
 
 ## Settings
 
-These save their value and nothing reads it, so the control is disabled on its page by `SettingsPage.notYet` with this reference as its tooltip. The pages are `src/opensuite/ui/settings/InterfacePages.java` and `ProjectPages.java`.
+These save their value and nothing reads it, so the control is disabled on its page by `SettingsPage.notYet` with this reference as its tooltip. The pages are `src/ggsuite/ui/settings/InterfacePages.java` and `ProjectPages.java`.
 
 | Feature | Reference |
 |---|---|
@@ -38,7 +38,7 @@ These save their value and nothing reads it, so the control is disabled on its p
 
 ## Scan configuration
 
-All of these are on one page: Dashboard > New scan > Scan configuration, with Custom chosen in the list. Each entry names the page in the list on the left, then the section. The controls are there but greyed out. In the code the page is `src/opensuite/dashboard/ScanConfigPanel.java`, and its `notYet(...)` call lists the greyed controls.
+All of these are on one page: Dashboard > New scan > Scan configuration, with Custom chosen in the list. Each entry names the page in the list on the left, then the section. The controls are there but greyed out. In the code the page is `src/ggsuite/dashboard/ScanConfigPanel.java`, and its `notYet(...)` call lists the greyed controls.
 
 | Feature | Reference |
 |---|---|

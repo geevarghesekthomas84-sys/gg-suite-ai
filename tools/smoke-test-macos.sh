@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# End-to-end check of a built OpenSuite.app on a Mac, as the release workflow
+# End-to-end check of a built GGSuite.app on a Mac, as the release workflow
 # runs it: the app starts with a new project, the proxy carries HTTP and HTTPS,
 # a scan through the REST API crawls with the browser and finds a reflected XSS
 # in a small local target, and when the app is killed the engine and every
@@ -7,10 +7,10 @@
 #
 # It turns on the REST API (loopback, no key) in this user's settings, so it is
 # meant for a throwaway machine such as a CI runner. Usage:
-#   tools/smoke-test-macos.sh [path/to/OpenSuite.app]
+#   tools/smoke-test-macos.sh [path/to/GGSuite.app]
 set -euo pipefail
 DIR="$(cd "$(dirname "$0")/.." && pwd)"
-APP="${1:-$DIR/build/mac/OpenSuite.app}"
+APP="${1:-$DIR/build/mac/GGSuite.app}"
 JAVA="$APP/Contents/runtime/Contents/Home/bin/java"
 WORK="$(mktemp -d)"
 APP_PID=""; TARGET_PID=""
@@ -24,7 +24,7 @@ trap cleanup EXIT
 report() {
     echo "--- the scan"; curl -s "http://127.0.0.1:1337/v0.1/scan/1" 2>/dev/null || true; echo
     [ -f "$WORK/target.log" ] && { echo "--- requests the target received"; sort -u "$WORK/target.log" | head -40; }
-    for log in "$HOME"/.opensuite/engine/work/run-*/zap.log; do
+    for log in "$HOME"/.ggsuite/engine/work/run-*/zap.log; do
         [ -f "$log" ] || continue
         echo "--- the engine on its browser crawl ($log)"
         grep -iE 'ajax|selenium|webdriver|chrom|browser| WARN | ERROR ' "$log" | tail -60 || true
@@ -33,7 +33,7 @@ report() {
 fail() { echo "FAIL: $*" >&2; report >&2 || true; exit 1; }
 ok() { echo "ok   $*"; }
 
-[ -x "$APP/Contents/MacOS/OpenSuite" ] || fail "no app at $APP"
+[ -x "$APP/Contents/MacOS/GGSuite" ] || fail "no app at $APP"
 codesign --verify --deep --strict "$APP" && ok "signature verifies"
 "$APP/Contents/app/browser/chrome-mac/Chromium.app/Contents/MacOS/Chromium" --version | grep -q Chromium && ok "bundled browser runs"
 "$APP/Contents/app/browser/chromedriver" --version | grep -q ChromeDriver && ok "bundled driver runs"
@@ -68,13 +68,13 @@ curl -fs -o /dev/null http://127.0.0.1:8765/ || fail "the test target did not st
 
 cat > "$WORK/Prefs.java" <<'EOF'
 public class Prefs { public static void main(String[] a) throws Exception {
-    var p = java.util.prefs.Preferences.userRoot().node("opensuite.v1");
+    var p = java.util.prefs.Preferences.userRoot().node("ggsuite.v1");
     p.put("rest.running", "true"); p.put("rest.noKey", "true"); p.flush(); } }
 EOF
 "$JAVA" "$WORK/Prefs.java"
 
 # A project on the command line skips the startup dialog.
-"$APP/Contents/MacOS/OpenSuite" "$WORK/smoke.osuite" >"$WORK/app.log" 2>&1 &
+"$APP/Contents/MacOS/GGSuite" "$WORK/smoke.osuite" >"$WORK/app.log" 2>&1 &
 APP_PID=$!
 REST=http://127.0.0.1:1337/v0.1
 for _ in $(seq 1 90); do curl -fs "$REST/" >/dev/null 2>&1 && break; sleep 2; done
@@ -95,7 +95,7 @@ if [ "$via" != 200 ]; then
     fail "HTTP through the proxy (last answer: ${via:-none})"
 fi
 ok "HTTP through the proxy"
-curl -fs -x http://127.0.0.1:8080 http://opensuite/cert/der -o "$WORK/ca.der"
+curl -fs -x http://127.0.0.1:8080 http://ggsuite/cert/der -o "$WORK/ca.der"
 openssl x509 -inform der -in "$WORK/ca.der" -out "$WORK/ca.pem"
 [ "$(curl -s -o /dev/null -w '%{http_code}' --cacert "$WORK/ca.pem" -x http://127.0.0.1:8080 https://example.com/)" = 200 ] \
     || fail "HTTPS through the proxy, trusting its CA"
@@ -116,11 +116,11 @@ ok "reflected XSS found"
 grep -q '^/js-only-page' "$WORK/target.log" || fail "the browser crawl did not reach the page only script links to"
 ok "browser crawl reached the script-only page"
 
-ENGINE="$(pgrep -f "$HOME/.opensuite/engine/zap-" || true)"
+ENGINE="$(pgrep -f "$HOME/.ggsuite/engine/zap-" || true)"
 [ -n "$ENGINE" ] || fail "no engine process found"
 kill -9 "$APP_PID"; APP_PID=""
 for _ in $(seq 1 30); do
-    left="$(pgrep -f "$HOME/.opensuite/engine/zap-|OpenSuite.app/Contents/app/browser" || true)"
+    left="$(pgrep -f "$HOME/.ggsuite/engine/zap-|GGSuite.app/Contents/app/browser" || true)"
     [ -z "$left" ] && break
     sleep 1
 done

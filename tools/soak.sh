@@ -8,20 +8,20 @@ set -euo pipefail
 DIR="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$DIR"
 if [ -x "$DIR/jdk/bin/javac" ]; then export JAVA_HOME="$DIR/jdk"; export PATH="$DIR/jdk/bin:$PATH"; fi
-[ -d build/opensuite ] && [ -d build-tests/opensuite ] || { echo "Run ./test.sh first: it builds the classes."; exit 1; }
+[ -d build/ggsuite ] && [ -d build-tests/ggsuite ] || { echo "Run ./test.sh first: it builds the classes."; exit 1; }
 CLASSES="$(mktemp -d)"
 trap 'rm -rf "$CLASSES"' EXIT
 cat > "$CLASSES/SoakMain.java" <<'J'
 public class SoakMain {
     public static void main(String[] a) {
         long t = System.currentTimeMillis();
-        new opensuite.proxy.ProxySoakTest().run();
+        new ggsuite.proxy.ProxySoakTest().run();
         System.out.println("took " + (System.currentTimeMillis() - t) / 1000 + " s");
-        System.exit(opensuite.testkit.Harness.report());
+        System.exit(ggsuite.testkit.Harness.report());
     }
 }
 J
 javac -nowarn -d "$CLASSES" -cp "build:build-tests:lib/*" "$CLASSES/SoakMain.java"
-java -Dopensuite.soak.requests="${1:-2000}" -Dopensuite.soak.browsers="${2:-16}" -Dopensuite.soak.seed="${3:-20261211}" \
-     -Dopensuite.test.inMemorySettings=true -Djava.util.prefs.PreferencesFactory=opensuite.testkit.MemoryPreferences \
+java -Dggsuite.soak.requests="${1:-2000}" -Dggsuite.soak.browsers="${2:-16}" -Dggsuite.soak.seed="${3:-20261211}" \
+     -Dggsuite.test.inMemorySettings=true -Djava.util.prefs.PreferencesFactory=ggsuite.testkit.MemoryPreferences \
      -cp "$CLASSES:build:build-tests:lib/*" SoakMain

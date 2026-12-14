@@ -21,14 +21,14 @@ echo "Compiling..."
 SRCS=(); while IFS= read -r f; do SRCS+=("$f"); done < <(find src -name '*.java')
 javac -d build -cp "lib/*${S}build" "${SRCS[@]}"
 echo "Copying resources..."
-mkdir -p build/opensuite/ui/icons
-cp src/opensuite/ui/icons/*.png build/opensuite/ui/icons/ 2>/dev/null || true
-mkdir -p build/opensuite/intruder/sqli
-cp src/opensuite/intruder/sqli/*.txt build/opensuite/intruder/sqli/
-mkdir -p build/opensuite/intruder/lists
-cp src/opensuite/intruder/lists/*.txt build/opensuite/intruder/lists/
-mkdir -p build/opensuite/proxy/addons
-cp -r src/opensuite/proxy/addons/. build/opensuite/proxy/addons/
+mkdir -p build/ggsuite/ui/icons
+cp src/ggsuite/ui/icons/*.png build/ggsuite/ui/icons/ 2>/dev/null || true
+mkdir -p build/ggsuite/intruder/sqli
+cp src/ggsuite/intruder/sqli/*.txt build/ggsuite/intruder/sqli/
+mkdir -p build/ggsuite/intruder/lists
+cp src/ggsuite/intruder/lists/*.txt build/ggsuite/intruder/lists/
+mkdir -p build/ggsuite/proxy/addons
+cp -r src/ggsuite/proxy/addons/. build/ggsuite/proxy/addons/
 echo "Unpacking BouncyCastle into the jar..."
 cd build
 for j in ../lib/*.jar; do jar xf "$j"; done
@@ -36,6 +36,6 @@ rm -rf META-INF/*.SF META-INF/*.DSA META-INF/*.RSA 2>/dev/null || true
 cd ..
 MANIFEST="$(mktemp)"
 trap 'rm -f "$MANIFEST"' EXIT
-echo "Main-Class: opensuite.ui.Main" > "$MANIFEST"
-jar cfm dist/opensuite.jar "$MANIFEST" -C build .
-echo "Built dist/opensuite.jar ($(du -h dist/opensuite.jar | cut -f1))"
+echo "Main-Class: ggsuite.ui.Main" > "$MANIFEST"
+jar cfm dist/ggsuite.jar "$MANIFEST" -C build .
+echo "Built dist/ggsuite.jar ($(du -h dist/ggsuite.jar | cut -f1))"

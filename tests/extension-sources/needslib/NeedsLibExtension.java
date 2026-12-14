@@ -1,6 +1,6 @@
 package needslib;
 
-import opensuite.core.ToolModule;
+import ggsuite.core.ToolModule;
 
 import javax.swing.JPanel;
 
